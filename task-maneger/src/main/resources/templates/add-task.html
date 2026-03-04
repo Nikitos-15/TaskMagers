@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить задачу</title>
+</head>
+<body>
+<h1>Добавить новую задауучу</h1>
+<form action="#" th:action="@{/tasks/add}" method="post">
+    <div>
+        <label>Название:</label>
+        <input type="text" name="title" required/>
+    </div>
+    <div>
+        <label>Описание:</label>
+        <textarea name="description"></textarea>
+    </div>
+    <div>
+        <label>Дата:</label>
+        <input type="date" name="dueDate"/>
+    </div>
+    <button type="submit">Сохранить</button>
+</form>
+<a href="/">На главную</a>
+</body>
+</html>

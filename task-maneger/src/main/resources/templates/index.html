@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h1 class="mb-4">Менеджер задач</h1>
+    <a href="test-add" class="btn btn-primary">➕ Добавить новую задачу</a>
+    <div class="card">
+        <div class="card-header">Список задач</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Описание</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="task : ${tasks}">
+                    <td th:text="${task.id}">1</td>
+                    <td th:text="${task.title}">Задача</td>
+                    <td th:text="${task.description}">Описание</td>
+                    <td th:text="${task.dueDate}">2025-01-01</td>
+                    <td th:text="${task.completed} ? '✅ Готово' : '⏳ В работе'">Статус</td>
+                    <td>
+                        <a th:href="@{'/tasks/edit/' + ${task.id}}" class="btn btn-sm btn-warning">✏️ Редактировать</a>
+                        <form th:action="@{'/tasks/delete/' + ${task.id}}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Удалить задачу?')">🗑️ Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
